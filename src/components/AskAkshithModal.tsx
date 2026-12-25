@@ -46,7 +46,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Graph RAG / Neo4j
   if (q.includes('graph rag') || q.includes('neo4j') || q.includes('cypher') || q.includes('knowledge graph')) {
     return {
-      text: "Yes. Akshith built **Forsys GPT**, an enterprise Graph RAG assistant combining Neo4j graph databases with semantic vector search. He constructed automated entity-relationship extraction pipelines using Cypher, engineered hybrid graph-traversal with dense retrieval, and achieved ~30% higher answer relevance on complex multi-hop queries compared to standard vector-only search.",
+      text: "The portfolio describes **Forsys GPT** as an internship project involving Graph RAG, Neo4j, Cypher, and semantic retrieval. Its company source code is not published in these repositories, so no benchmark result is claimed here.",
       sources: [
         { title: "Forsys GPT — Enterprise Graph RAG Project", link: "#projects" },
         { title: "Neo4j & Cypher Core Skills", link: "#skills" },
@@ -58,10 +58,9 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Internship & Company Projects
   if (q.includes('internship') || q.includes('forsys') || q.includes('cpq') || q.includes('explainability')) {
     return {
-      text: "Akshith completed a 6-month **AI & Full-Stack Internship at Forsys Software India Pvt. Ltd.** (Jun 2025 – Nov 2025) where he engineered **3 key enterprise company projects**:\n\n1. **Forsys GPT (Enterprise Graph RAG Assistant)**: Multi-hop reasoning assistant combining Neo4j graph databases with semantic vector search, achieving ~30% higher answer relevance.\n2. **RAG Process Knowledge Chatbot**: Operational manual search engine with sliding-window chunking, FAISS dense indexing, and paragraph-level citations (~50% retrieval efficiency gain).\n3. **CPQ AI Explainability Microservice**: Async FastAPI microservice with Pydantic schemas and structured Gemini prompt pipelines, translating complex CPQ pricing rules into human-readable insights with ~40% accuracy improvement and Docker containerization.",
+      text: "Akshith completed approximately five months of **AI Engineer / Full-Stack internship experience at Forsys Inc.** The public profile identifies applied AI and full-stack development as areas of experience. Detailed company implementation code and evaluation results are not available in the public repositories, so this assistant does not claim unverified project metrics.",
       sources: [
-        { title: "Forsys Software Internship (6 Months)", link: "#experience" },
-        { title: "Selected Company Projects", link: "#experience" },
+        { title: "Forsys Internship Experience", link: "#experience" },
         { title: "Featured Projects Section", link: "#projects" }
       ]
     };
@@ -70,11 +69,11 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Backend / FastAPI / Django / REST
   if (q.includes('fastapi') || q.includes('django') || q.includes('backend') || q.includes('api') || q.includes('rest')) {
     return {
-      text: "Akshith's primary backend framework is **FastAPI** (used across CPQ Microservice, Stock Prediction, and RAG Chatbot projects for async I/O, Pydantic validation, and OpenAPI documentation). He is also experienced with **Django & MySQL**, which he used to build the transactional **Airline Management System** with 3NF relational schemas, composite query indexing, and row-level locking (`select_for_update`) to prevent double-booking race conditions.",
+      text: "Akshith works with **FastAPI** and lists **Django** among his backend skills. The public stock dashboard and VOYNEXA repositories include FastAPI services. The airline repository is a static HTML/CSS/JavaScript demo; it does not implement Django, MySQL, or transactional booking.",
       sources: [
         { title: "Backend & Distributed Systems Projects", link: "#projects" },
         { title: "FastAPI & Django Skills", link: "#skills" },
-        { title: "Airline Management System", link: "#projects" }
+        { title: "Airline Booking Interface Demo", link: "#projects" }
       ]
     };
   }
@@ -82,7 +81,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Databases (MySQL, Neo4j, FAISS)
   if (q.includes('database') || q.includes('sql') || q.includes('mysql') || q.includes('vector') || q.includes('faiss')) {
     return {
-      text: "Akshith has practical hands-on experience across three database paradigms:\n\n1. **Relational**: MySQL (schema normalization to 3NF, foreign keys, ACID transactions, composite indexing).\n2. **Graph**: Neo4j with Cypher query language (entity-relationship graphs, multi-hop traversals).\n3. **Vector Stores**: FAISS (dense vector indexing, cosine similarity, document chunk embeddings for RAG).",
+      text: "Akshith's stated database interests include MySQL, Neo4j, and SQLite. The portfolio also describes Neo4j and FAISS use during internship projects; their company source code is not published here. The public airline demo does not use a database.",
       sources: [
         { title: "Database & Vector Store Skills", link: "#skills" },
         { title: "Airline Management (MySQL)", link: "#projects" },
@@ -94,10 +93,9 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Stock Market / LSTM / Machine Learning
   if (q.includes('stock') || q.includes('lstm') || q.includes('machine learning') || q.includes('tensorflow') || q.includes('prediction')) {
     return {
-      text: "Akshith developed an **AI-Powered Stock Market Prediction Platform** combining Long Short-Term Memory (LSTM) sequential neural networks in TensorFlow with an async FastAPI backend and interactive React/TradingView charts. The model is trained on multi-period OHLCV sequences with sliding-window pre-processing (MinMaxScaler) and outputs predictions alongside quantitative Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE) error bounds.",
+      text: "The public **AI Stock Market Analysis Dashboard** pairs a React interface with FastAPI search and prediction routes. Its current API uses market data, moving averages, RSI, a heuristic signal, and a simple forecast series. Separate Linear Regression, ARIMA, and LSTM modules are experimental; no validated prediction metrics are reported, and displayed confidence values are not calibrated.",
       sources: [
-        { title: "Stock Market Prediction Platform (LSTM)", link: "#projects" },
-        { title: "EduBridge Machine Learning Certification", link: "#certifications" },
+        { title: "AI Stock Market Analysis Dashboard", link: "#projects" },
         { title: "TensorFlow & Python Skills", link: "#skills" }
       ]
     };
@@ -118,10 +116,10 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Concurrency & Database Locking
   if (q.includes('collision') || q.includes('concurrency') || q.includes('lock') || q.includes('race condition')) {
     return {
-      text: "In the **Airline Management System**, Akshith prevented seat collisions during simulated concurrent booking tests using **row-level database locking** (`SELECT ... FOR UPDATE` via Django ORM transactions). By acquiring explicit row locks on seat inventory records during the booking validation window, race conditions between simultaneous passenger checkout requests were eliminated under concurrent test simulations.",
+      text: "The public **Airline Booking Interface Demo** is a static frontend with client-side form checks and a confirmation view. It has no server, database, seat reservation, or concurrency-control implementation.",
       sources: [
-        { title: "Airline Management System Architecture", link: "#projects" },
-        { title: "MySQL Relational Schemas", link: "#skills" }
+        { title: "Airline Booking Interface Demo", link: "#projects" },
+        { title: "Airline demo source", link: "https://github.com/akshithshalva/airline" }
       ]
     };
   }
@@ -129,7 +127,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Personal vs Company Projects
   if (q.includes('personal') || q.includes('company') || q.includes('provenance') || q.includes('portfolio distinction')) {
     return {
-      text: "Akshith distinguishes clearly between **Personal Projects** (open-source on GitHub, e.g., Stock Market Prediction & Airline Management System) and **Company / Internship Projects** (proprietary enterprise systems built at Forsys Software India Pvt. Ltd., including Forsys GPT Graph RAG, RAG Process Chatbot, and the CPQ AI Explainability Microservice). For company projects, detailed case studies, architectural pipeline diagrams, and live verification sandboxes are provided in lieu of private enterprise code repositories.",
+      text: "The GitHub projects are personal public repositories. **AI Stock Market Analysis Dashboard** is an experimental React/FastAPI project; **Airline Booking Interface Demo** is a static frontend. Company and internship work is separate from these repositories, and proprietary implementation details are not presented as publicly verifiable source.",
       sources: [
         { title: "Featured Projects Section", link: "#projects" },
         { title: "GitHub Profiles & Repositories", link: "#code-activity" }
@@ -140,7 +138,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
   // Certifications
   if (q.includes('certificate') || q.includes('certification') || q.includes('deloitte') || q.includes('forsys')) {
     return {
-      text: "Akshith's verified credentials include:\n• **Deloitte Technology Job Simulation** (Software Engineering, Architecture & Data Analysis)\n• **Forsys Software Internship Credential** (AI / Graph RAG Engineering)\n• **EduBridge Machine Learning Certification** (Deep Learning & Predictive Modeling)\n• **HackerRank & Coursera Technical Certifications**.\n\nAll verified credentials and certificate documents are viewable directly in the Certifications section.",
+      text: "The public Certifications repository currently contains a Forsys internship certificate. Other credentials shown on the portfolio should be checked against their original credential documents before being described as verified.",
       sources: [
         { title: "Verified Certifications & Credentials", link: "#certifications" },
         { title: "Certifications GitHub Repository", link: "https://github.com/akshithshalva/Certifications" }
@@ -161,7 +159,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
 
   // Default synthesis for other queries
   return {
-    text: `Based on Akshith's verified engineering portfolio:\n\nAkshith is an **AI/ML Engineer & Backend Developer** with **1 Internship · 3 Company Projects** at Forsys Software and 2 major personal full-stack projects.\n\n**Company / Internship Projects:**\n• **Forsys GPT** (Enterprise Graph RAG + Neo4j + Cypher)\n• **RAG Process Knowledge Chatbot** (FAISS + LangChain + Citations)\n• **CPQ AI Explainability Microservice** (FastAPI + Gemini LLM + Docker)\n\n**Personal Projects:**\n• **Stock Market Prediction Platform** (LSTM + FastAPI + React)\n• **Airline Management & Reservation System** (Django + MySQL ACID)\n\nFeel free to ask about any specific project, architecture decision, or technology!`,
+    text: `Akshith is an early-career developer with AI engineering and full-stack internship experience. The public projects include:\n\n**Personal Projects:**\n• **VOYNEXA AI** (React, FastAPI, and LangGraph-based travel planning)\n• **AI Stock Market Analysis Dashboard** (React/FastAPI prototype with technical indicators and experimental model modules)\n• **Airline Booking Interface Demo** (HTML, CSS, and JavaScript; frontend-only)\n\nCompany internship work is described separately from public GitHub source. Ask about a project or technology for more detail.`,
     sources: [
       { title: "Internship Experience", link: "#experience" },
       { title: "Featured Projects", link: "#projects" },

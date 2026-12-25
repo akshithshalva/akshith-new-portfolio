@@ -73,7 +73,7 @@ export interface ProjectItem {
   problemStatement: string;
   shortDescription: string;
   fullDescription: string;
-  category: 'AI / ML & RAG' | 'Backend & Distributed' | 'Full-Stack';
+  category: 'AI / ML & RAG' | 'Backend & Distributed' | 'Frontend / Web' | 'Full-Stack';
   technologies: string[];
   keyFeatures: string[];
   structuredStory: ProjectStructuredStory;

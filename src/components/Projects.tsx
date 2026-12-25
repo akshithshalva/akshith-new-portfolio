@@ -24,6 +24,7 @@ export const Projects: React.FC = () => {
     { label: 'Personal Projects (2)', value: 'personal' },
     { label: 'AI / ML & RAG', value: 'AI / ML & RAG' },
     { label: 'Backend & Systems', value: 'Backend & Distributed' },
+    { label: 'Frontend / Web', value: 'Frontend / Web' },
   ];
 
   const companyProjects = projects.filter(p => p.projectType === 'internship');
@@ -140,7 +141,7 @@ export const Projects: React.FC = () => {
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
                       <span>Personal Projects</span>
                       <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300">
-                        2 Open-Source Full-Stack Repositories
+                        2 Personal Projects on GitHub
                       </span>
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">

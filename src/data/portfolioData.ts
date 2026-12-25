@@ -58,7 +58,7 @@ export const portfolioData: PortfolioData = {
       category: "Languages",
       description: "Primary language used across backend microservices, async FastAPI services, ML forecasting, and LLM orchestration pipelines.",
       whereUsed: ["FastAPI Microservices", "Machine Learning Pipelines", "LangChain & RAG Workflows", "Graph RAG Processing"],
-      relatedProjects: ["Stock Market Prediction Platform", "Forsys GPT", "RAG Process Chatbot", "CPQ Explainability Microservice"],
+      relatedProjects: ["AI Stock Market Analysis Dashboard", "Forsys GPT", "RAG Process Chatbot", "CPQ Explainability Microservice"],
       iconName: "Code2"
     },
     {
@@ -68,7 +68,7 @@ export const portfolioData: PortfolioData = {
       category: "Backend & APIs",
       description: "Asynchronous web framework for low-latency REST endpoints, Pydantic data validation schemas, dependency injection, and auto-generated OpenAPI docs.",
       whereUsed: ["AI Inference Gateways", "RAG Retrieval Endpoints", "Enterprise Migration Microservices"],
-      relatedProjects: ["CPQ Explainability Microservice", "RAG Process Chatbot", "Stock Market Prediction Platform"],
+      relatedProjects: ["CPQ Explainability Microservice", "RAG Process Chatbot", "AI Stock Market Analysis Dashboard"],
       iconName: "Zap"
     },
     {
@@ -88,7 +88,7 @@ export const portfolioData: PortfolioData = {
       category: "Backend & APIs",
       description: "Designing clean, stateless HTTP API endpoints with clear status codes, error handling, rate limiting, and structured JSON contracts.",
       whereUsed: ["Microservice Communications", "Frontend-Backend Contracts", "Enterprise Integrations"],
-      relatedProjects: ["CPQ Explainability Microservice", "Stock Market Prediction Platform", "Airline Management System"],
+      relatedProjects: ["CPQ Explainability Microservice", "AI Stock Market Analysis Dashboard", "Airline Booking Interface Demo"],
       iconName: "Network"
     },
     {
@@ -98,7 +98,7 @@ export const portfolioData: PortfolioData = {
       category: "Databases",
       description: "Relational database schema normalization (3NF), ACID transactional integrity, foreign key constraints, composite indexing, and query optimization.",
       whereUsed: ["Transactional Storage", "Passenger Booking Records", "Normalized Relational Tables"],
-      relatedProjects: ["Airline Management System"],
+      relatedProjects: ["Airline Booking Interface Demo"],
       iconName: "HardDrive"
     },
     {
@@ -130,7 +130,7 @@ export const portfolioData: PortfolioData = {
       category: "Frontend / Web Development",
       description: "Component-driven frontend architecture, hooks-based state management, API integration, and interactive TradingView chart integration.",
       whereUsed: ["Stock Market TradingView UI", "Process Chatbot Web Interface"],
-      relatedProjects: ["Stock Market Prediction Platform", "RAG Process Chatbot"],
+      relatedProjects: ["AI Stock Market Analysis Dashboard", "RAG Process Chatbot"],
       iconName: "FileCode"
     },
     {
@@ -170,7 +170,7 @@ export const portfolioData: PortfolioData = {
       category: "Backend & APIs",
       description: "Full-featured web framework utilizing Django ORM, authentication systems, administrative dashboards, and transactional locking.",
       whereUsed: ["Relational Database Management", "CRUD Architectures", "Session Management"],
-      relatedProjects: ["Airline Management System"],
+      relatedProjects: ["Airline Booking Interface Demo"],
       iconName: "Server"
     },
 
@@ -180,9 +180,9 @@ export const portfolioData: PortfolioData = {
       tier: "Familiar",
       level: "Familiar (Applied in Project)",
       category: "AI / Machine Learning",
-      description: "Sequential time-series forecasting with Long Short-Term Memory (LSTM) neural networks, data scaling (MinMaxScaler), and evaluation via MAE/RMSE.",
+      description: "LSTM-based time-series forecasting experiments; the linked stock dashboard does not publish model evaluation metrics.",
       whereUsed: ["Stock Price Trend Forecasting", "Sequence-to-Sequence Modeling"],
-      relatedProjects: ["Stock Market Prediction Platform"],
+      relatedProjects: ["AI Stock Market Analysis Dashboard"],
       iconName: "Layers"
     },
     {
@@ -202,7 +202,7 @@ export const portfolioData: PortfolioData = {
       category: "Languages",
       description: "Modern asynchronous JavaScript, fetch/Axios API communication, DOM events, and client-side data binding.",
       whereUsed: ["React Components", "Interactive Charts", "Frontend State Handling"],
-      relatedProjects: ["Stock Market Prediction Platform", "Airline Management System"],
+      relatedProjects: ["AI Stock Market Analysis Dashboard", "Airline Booking Interface Demo"],
       iconName: "FileCode"
     },
     {
@@ -212,7 +212,7 @@ export const portfolioData: PortfolioData = {
       category: "Frontend / Web Development",
       description: "Utility-first CSS styling, responsive grid and flexbox layouts, accessible color contrast, and dark mode interface design.",
       whereUsed: ["Portfolio Interface", "React App Styling"],
-      relatedProjects: ["Stock Market Prediction Platform", "Developer Portfolio"],
+      relatedProjects: ["AI Stock Market Analysis Dashboard", "Developer Portfolio"],
       iconName: "Palette"
     }
   ],
@@ -303,83 +303,59 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: "stock-market-prediction",
-      title: "Stock Market Prediction Platform",
-      problemStatement: "Financial data analysis tools often lack integrated machine learning forecasting and real-time quantitative confidence metrics for traders.",
-      shortDescription: "A full-stack predictive finance application combining LSTM time-series forecasting, an asynchronous FastAPI backend, and interactive TradingView charts.",
-      fullDescription: "An end-to-end quantitative financial analytics platform that combines deep learning time-series forecasting with dynamic frontend charting. Built with an asynchronous FastAPI backend and React.js frontend, the platform trains and executes Long Short-Term Memory (LSTM) models on historical stock price sequences. It provides directional price forecasts, calculated validation metrics (MAE & RMSE), and algorithmic signal indicators.",
+      title: "AI Stock Market Analysis Dashboard",
+      problemStatement: "Exploring market data and basic technical indicators can require switching between a ticker lookup, price chart, and analysis view.",
+      shortDescription: "A React dashboard and FastAPI API for stock lookup, technical indicators, heuristic signals, and experimental forecasting code.",
+      fullDescription: "The dashboard retrieves recent price history for a selected symbol and displays market information, simple moving averages, RSI, a heuristic signal, and a projected price series. Separate Python modules in the repository contain Linear Regression, ARIMA, and LSTM experiments; the current prediction API does not expose a validated model evaluation. This is an educational prototype, not investment advice.",
       category: "AI / ML & RAG",
-      technologies: ["FastAPI", "React.js", "Python", "LSTM", "TensorFlow", "Scikit-Learn", "TradingView Charts", "Tailwind CSS"],
+      technologies: ["FastAPI", "React.js", "Python", "pandas", "yfinance", "TensorFlow", "statsmodels", "TradingView Charts"],
       keyFeatures: [
-        "LSTM Time-Series Forecasting: Neural network trained on sequential historical price windows to predict directional trends.",
-        "Quantitative Validation: Calculates live Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE) against baseline holdout data.",
-        "TradingView Chart Integration: Embedded interactive candlestick charts featuring technical volume overlays and responsive zoom.",
-        "Algorithmic Indicator Signals: Displays model predictions alongside quantitative confidence bands.",
-        "Asynchronous FastAPI Service: Fast non-blocking endpoints for data pre-processing and model inference."
+        "Stock search endpoint backed by Yahoo Finance-related data packages.",
+        "Prediction endpoint returns a recent price, 20/50-day simple moving averages, RSI, a rule-based signal, and a simple forecast series.",
+        "React interface combines dashboard charts and stock-selection controls.",
+        "Separate Linear Regression, ARIMA, and LSTM modules are present as experimental code and are not represented as validated API results.",
+        "The API's confidence field is a fixed code value, not a calibrated probability."
       ],
       structuredStory: {
-        problem: "Financial decision-makers require accessible forecasting models backed by quantitative error metrics rather than black-box guesses.",
-        built: "Full-stack time-series forecasting web app combining an async FastAPI backend, TensorFlow LSTM model, and interactive React/TradingView UI.",
-        myContribution: "Built data pre-processing pipelines (MinMaxScaler sliding windows), trained multi-layer LSTM model with dropout regularization, and engineered FastAPI async inference routes.",
-        result: "Implemented sub-second inference responses and evaluated model performance using MAE and RMSE on historical datasets."
+        problem: "Provide a compact interface for inspecting stock data and exploring prototype analysis outputs.",
+        built: "A React frontend connected to a FastAPI service, with experimental model modules kept separate from the current rule-based prediction endpoint.",
+        myContribution: "Implemented a frontend/backend project with market-data lookup, technical indicators, and experimental forecasting code.",
+        result: "No validated forecasting accuracy or trading-performance result is claimed; the repository documents the prototype's limitations."
       },
-      architectureOverview: "Client UI requests forecast data from FastAPI gateway -> Backend normalizes historical OHLCV feeds into sliding windows -> LSTM inference pipeline predicts price vectors -> Server returns predictions with MAE/RMSE to TradingView UI charts.",
+      architectureOverview: "React dashboard -> FastAPI search/prediction endpoints -> market-data providers and indicator calculations. Experimental regression, ARIMA, and LSTM modules are separate from the current API response.",
       architectureNodes: [
         {
           id: "node-frontend",
           title: "React.js Frontend",
-          subtitle: "Interactive Charting UI",
-          technology: "React + Tailwind CSS",
-          purpose: "Renders interactive market charts, metric badges, and time-frame selectors.",
-          details: "Handles state management, dynamic TradingView canvas rendering, and responsive controls."
+          subtitle: "Dashboard and ticker controls",
+          technology: "React",
+          purpose: "Presents stock search and dashboard views.",
+          details: "The frontend requests stock data from the local FastAPI service."
         },
         {
           id: "node-api",
-          title: "FastAPI Gateway",
-          subtitle: "Async REST API Layer",
-          technology: "FastAPI + Pydantic",
-          purpose: "Manages endpoint routing, input validation, and asynchronous model request batching.",
-          details: "Non-blocking event loop provides fast response times for cached prediction frames."
+          title: "FastAPI service",
+          subtitle: "Search and prediction routes",
+          technology: "FastAPI",
+          purpose: "Provides stock-search and prediction responses.",
+          details: "The prediction route calculates indicators and returns a simple projected series."
         },
         {
-          id: "node-pipeline",
-          title: "Feature Preprocessor",
-          subtitle: "Data Scaling & Sequencing",
-          technology: "NumPy / Pandas",
-          purpose: "Converts raw OHLCV prices into normalized sequential sliding windows (lookback frames).",
-          details: "Applies MinMax scaling and temporal feature alignment required by LSTM input tensors."
-        },
-        {
-          id: "node-model",
-          title: "LSTM Inference Engine",
-          subtitle: "Sequential Neural Model",
-          technology: "TensorFlow / Keras",
-          purpose: "Forecasts next-step price trajectories and generates confidence distributions.",
-          details: "Multi-layer LSTM architecture with dropout regularization to mitigate overfitting on noisy market data."
-        },
-        {
-          id: "node-metrics",
-          title: "Metrics & Evaluation",
-          subtitle: "Error & Signal Engine",
-          technology: "Scikit-Learn",
-          purpose: "Calculates MAE & RMSE validation metrics and displays quantitative accuracy indicators.",
-          details: "Provides transparent error boundaries displayed directly on the prediction interface."
+          id: "node-data",
+          title: "Market data and indicators",
+          subtitle: "Historical prices and technical measures",
+          technology: "yfinance, pandas, ta",
+          purpose: "Provides recent price history and indicator values to the prediction route.",
+          details: "The API uses moving averages and RSI for its current heuristic signal."
         }
       ],
-      engineeringChallenges: [
-        "Mitigating Time-Series Overfitting: Applied rolling-window cross validation and dynamic dropout layers to prevent neural network overfitting on noisy market fluctuations.",
-        "Low-Latency Frontend Rendering: Optimized TradingView chart series updates with React memoization, preventing UI frame drops during multi-ticker queries."
-      ],
+      engineeringChallenges: [],
       resultsAndMetrics: [
-        "Evaluated model accuracy against baseline benchmarks using standardized MAE and RMSE metrics.",
-        "Implemented sub-second inference responses on historical datasets.",
-        "Clean full-stack integration connecting React to Python async inference."
-      ],
-      impactHighlights: [
-        { label: "Inference Latency", value: "Sub-Second", explanation: "Fast non-blocking responses via FastAPI async routes" },
-        { label: "Model Validation", value: "MAE & RMSE", explanation: "Calculated error metrics against historical test splits" }
+        "No model accuracy benchmark or investment outcome is reported.",
+        "The API's displayed confidence values are fixed code values and are not calibrated."
       ],
       projectType: "personal",
-      projectBadge: "Personal Project · Open Source",
+      projectBadge: "Personal Project · Public Repository",
       githubUrl: "https://github.com/akshithshalva/AI-Trader-stock-market-prediction",
       liveDemoUrl: "",
       isFeatured: true,
@@ -387,75 +363,48 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "airline-management-system",
-      title: "Airline Management & Flight Reservation Platform",
-      problemStatement: "Flight booking systems require strict transactional consistency, seat reservation concurrency control, and normalized relational schemas.",
-      shortDescription: "A web-based flight scheduling, seat reservation, and passenger management system built with Django and MySQL.",
-      fullDescription: "A transactional airline operations and booking portal engineered with Django and MySQL. Designed to handle passenger scheduling, seat inventory management, dynamic route queries, and administrative flight dispatching. Emphasizes clean relational schema normalization (3NF), database query indexing, and atomic transaction handling to avoid double-booking conflicts.",
-      category: "Backend & Distributed",
-      technologies: ["Django", "MySQL", "Python", "REST APIs", "HTML5/CSS3", "JavaScript"],
+      title: "Airline Booking Interface Demo",
+      problemStatement: "Demonstrate a simple booking-form flow for domestic and international flight options in a browser.",
+      shortDescription: "A static HTML, CSS, and JavaScript airline booking demo with client-side ticket confirmation.",
+      fullDescription: "A small frontend-only demonstration with domestic and international forms, basic required-field validation, and a generated confirmation view. It does not connect to an airline service, reserve seats, process payments, or include a backend or database.",
+      category: "Frontend / Web",
+      technologies: ["HTML5", "CSS3", "JavaScript"],
       keyFeatures: [
-        "Flight Scheduling & Dispatch: Dynamic schedule generation with departure, arrival, gate assignment, and status updates.",
-        "Seat Reservation Engine: Interactive seat matrix with transactional locking to prevent double-booking conflicts.",
-        "Passenger Management Portal: Booking histories, e-ticket generation, and check-in workflows.",
-        "Normalized Relational Schema: 3NF normalized MySQL database with foreign key integrity and compound query indexing.",
-        "Administrative Control Dashboard: Role-based permissions for flight operations managers and gate agents."
+        "Domestic and international flight-form views.",
+        "Basic client-side checks for required fields.",
+        "Client-side ticket confirmation rendered in the browser."
       ],
       structuredStory: {
-        problem: "Simultaneous seat booking requests can cause race conditions and double-booking if not handled with strict database transactions.",
-        built: "A transactional flight booking and operations management web app built on Django MVC architecture and MySQL.",
-        myContribution: "Engineered the normalized MySQL schema (3NF), implemented row-level locks (`select_for_update`) during seat checkout, and built dynamic flight schedule queries.",
-        result: "Prevented seat collisions during simulated concurrent booking tests using row-level database locking."
+        problem: "Show a basic browser interaction for entering a domestic or international flight request.",
+        built: "A static web interface using HTML, CSS, and JavaScript.",
+        myContribution: "Implemented the booking-form views, simple input validation, and client-side confirmation screen.",
+        result: "The demo runs locally in a browser; no live reservation or payment behavior is implemented."
       },
-      architectureOverview: "Client Web Interface -> Django URL Router -> Views & Controller Logic -> Django ORM -> Normalized MySQL Database with ACID Transactions.",
+      architectureOverview: "HTML page -> CSS presentation and JavaScript page/form handlers. There is no backend service or database.",
       architectureNodes: [
         {
-          id: "node-ui",
-          title: "Passenger Portal",
-          subtitle: "Interactive Booking UI",
-          technology: "Django Templates & JS",
-          purpose: "Provides intuitive search for flights, seat selection, and e-ticket generation.",
-          details: "Form validation safeguards against incomplete passenger credentials before dispatch."
+          id: "node-web",
+          title: "Browser interface",
+          subtitle: "Booking-form flow",
+          technology: "HTML and CSS",
+          purpose: "Presents domestic and international form screens.",
+          details: "The page is opened directly in a browser; no build step is required."
         },
         {
-          id: "node-backend",
-          title: "Django Application Core",
-          subtitle: "MVC Business Logic",
-          technology: "Django Core",
-          purpose: "Executes business rules, seat availability checks, and booking validation.",
-          details: "Modular apps separating authentication, flights, reservations, and reporting."
-        },
-        {
-          id: "node-orm",
-          title: "Transaction & ORM Layer",
-          subtitle: "Concurrency Control",
-          technology: "Django ORM",
-          purpose: "Enforces atomic transactions during seat checkout to ensure zero race conditions.",
-          details: "Uses `select_for_update` row-level locks during checkout to safeguard seat inventory."
-        },
-        {
-          id: "node-db",
-          title: "MySQL Relational DB",
-          subtitle: "Normalized Storage",
-          technology: "MySQL 8.0",
-          purpose: "Persists flights, airports, aircraft, passengers, and ticket records with ACID guarantees.",
-          details: "Optimized indexes on departure times, route codes, and passenger IDs for fast filtering."
+          id: "node-script",
+          title: "Client-side behavior",
+          subtitle: "Navigation and confirmation",
+          technology: "JavaScript",
+          purpose: "Switches views, checks required inputs, and renders a confirmation.",
+          details: "All state is local to the browser and does not create a real booking."
         }
       ],
-      engineeringChallenges: [
-        "Concurrency in Seat Selection: Prevented race conditions during simultaneous seat selections using database transactions and row-level locks.",
-        "Query Optimization for Flight Searches: Created composite indexes across (origin_id, destination_id, departure_time) to optimize complex routing queries."
-      ],
+      engineeringChallenges: [],
       resultsAndMetrics: [
-        "Prevented seat collisions during simulated concurrent booking tests using row-level database locking.",
-        "Achieved 100% data integrity with normalized schema design and database foreign key constraints.",
-        "Streamlined administrative flight dispatching with role-based dashboard views."
-      ],
-      impactHighlights: [
-        { label: "Concurrency Control", value: "ACID Compliant", explanation: "Row-level select_for_update locking during seat checkout" },
-        { label: "Relational Schema", value: "Normalized 3NF", explanation: "Structured relational tables with foreign key constraints" }
+        "No live bookings, database persistence, or performance metrics are claimed."
       ],
       projectType: "personal",
-      projectBadge: "Personal Project · Open Source",
+      projectBadge: "Personal Project · Public Repository",
       githubUrl: "https://github.com/akshithshalva/airline",
       liveDemoUrl: "",
       isFeatured: true,
