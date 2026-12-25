@@ -21,10 +21,9 @@ import {
 interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
-  onOpenLiveDemo?: (project: ProjectItem) => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, onOpenLiveDemo }) => {
+export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -70,7 +69,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             {project.projectType === 'personal' ? (
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-semibold flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>Personal Project · Open Source</span>
+                <span>Personal Project · Public Repository</span>
               </span>
             ) : (
               <span className="px-2.5 py-0.5 rounded-full bg-blue-950/60 border border-blue-500/30 text-blue-300 text-xs font-mono font-semibold flex items-center gap-1.5">
@@ -99,20 +98,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
             {project.fullDescription}
           </p>
 
-          {/* Action Links (GitHub & Live Demo Sandbox) */}
+          {/* Project Links */}
           <div className="flex flex-wrap items-center gap-3 mt-4">
-            {onOpenLiveDemo && (
-              <button
-                type="button"
-                id="btn-modal-open-live-demo"
-                onClick={() => onOpenLiveDemo(project)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-zinc-950 text-xs font-bold transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
-              >
-                <span className="w-2 h-2 rounded-full bg-zinc-950 animate-ping"></span>
-                <span>⚡ Launch Live Interactive Sandbox</span>
-              </button>
-            )}
-
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

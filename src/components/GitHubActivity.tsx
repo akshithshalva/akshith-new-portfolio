@@ -65,14 +65,14 @@ export const GitHubActivity: React.FC = () => {
       username: 'akshithshalva',
       url: personal.github,
       iconBg: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400',
-      badge: 'Open Source & Full-Stack Systems',
-      highlight: 'Active Codebase Contributor',
-      summary: 'Engineered enterprise AI and backend systems including Graph RAG pipelines, FastAPI asynchronous microservices, Django web platforms, and deep learning architectures.',
+      badge: 'Public Projects & Technical Practice',
+      highlight: 'Public Repositories',
+      summary: 'Public repositories cover AI prototypes, web applications, and project documentation. Internship work is described separately because its source code is proprietary.',
       skills: [
         'Python 3.11 & FastAPI Microservices',
         'LangChain & FAISS Semantic Vector Search',
         'Neo4j Knowledge Graphs & Cypher',
-        'Django MVC & MySQL Relational Schemas',
+        'HTML, CSS & JavaScript',
         'React 19 & Modern Web Architecture',
         'Docker Containerized Microservices'
       ]
@@ -82,25 +82,25 @@ export const GitHubActivity: React.FC = () => {
   const repositories = [
     {
       name: "AI-Trader-stock-market-prediction",
-      description: "Full-stack predictive finance application with FastAPI, React 19, and LSTM neural price forecasting with MAE/RMSE metrics.",
+      description: "React dashboard and FastAPI API for stock lookup, technical indicators, heuristic signals, and experimental forecasting modules.",
       language: "Python / FastAPI",
       langColor: "bg-cyan-400",
-      category: "Personal · Open Source",
+      category: "Personal · Public Repository",
       branch: "main",
       url: "https://github.com/akshithshalva/AI-Trader-stock-market-prediction"
     },
     {
       name: "airline",
-      description: "Transactional flight booking and passenger reservation platform with Django MVC and MySQL with row-level locks.",
-      language: "Python / Django",
+      description: "Static airline booking interface built with HTML, CSS, and JavaScript; it has no backend, database, or real reservations.",
+      language: "HTML / CSS / JavaScript",
       langColor: "bg-emerald-400",
-      category: "Personal · Open Source",
+      category: "Personal · Public Repository",
       branch: "main",
       url: "https://github.com/akshithshalva/airline"
     },
     {
       name: "Certifications",
-      description: "Repository cataloging verified certifications, specialization coursework, and engineering simulation badges.",
+      description: "Public repository containing internship credential documentation.",
       language: "Documentation",
       langColor: "bg-amber-400",
       category: "Credentials & Badges",
@@ -109,11 +109,11 @@ export const GitHubActivity: React.FC = () => {
     }
   ];
 
-  const languageBreakdown = [
-    { name: "Python", percentage: "58%", color: "bg-cyan-400" },
-    { name: "JavaScript / TypeScript", percentage: "24%", color: "bg-amber-400" },
-    { name: "SQL & Cypher", percentage: "12%", color: "bg-indigo-400" },
-    { name: "HTML / CSS", percentage: "6%", color: "bg-emerald-400" }
+  const repositoryLanguages = [
+    "Python",
+    "JavaScript / TypeScript",
+    "HTML / CSS",
+    "SQL"
   ];
 
   return (
@@ -246,33 +246,17 @@ export const GitHubActivity: React.FC = () => {
           ))}
         </div>
 
-        {/* Code Stack Distribution Bar */}
+        {/* Technologies represented in public repositories */}
         <div className="p-5 rounded-2xl bg-[#0c0e15] border border-white/[0.07] mb-8">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
-            <span>Primary Technology Distribution Across Applied Work</span>
-            <span className="text-cyan-400 font-semibold">Technology Distribution Across Projects</span>
-          </div>
-
-          {/* Segmented Bar */}
-          <div className="h-2.5 w-full rounded-full bg-zinc-800 flex overflow-hidden mb-3">
-            {languageBreakdown.map((lang, idx) => (
-              <div
-                key={idx}
-                style={{ width: lang.percentage }}
-                className={`h-full ${lang.color}`}
-                title={`${lang.name}: ${lang.percentage}`}
-              />
-            ))}
-          </div>
-
-          {/* Language Legend */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-zinc-300">
-            {languageBreakdown.map((lang, idx) => (
-              <div key={idx} className="flex items-center gap-2">
-                <span className={`w-2.5 h-2.5 rounded-full ${lang.color}`}></span>
-                <span className="text-zinc-300">{lang.name}</span>
-                <span className="text-zinc-500 text-[11px]">({lang.percentage})</span>
-              </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono text-zinc-400 mr-1">Languages in public repositories:</span>
+            {repositoryLanguages.map((language) => (
+              <span
+                key={language}
+                className="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300"
+              >
+                {language}
+              </span>
             ))}
           </div>
         </div>
@@ -282,7 +266,7 @@ export const GitHubActivity: React.FC = () => {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-2">
               <FolderGit2 className="w-4 h-4 text-cyan-400" />
-              <span>Public Open-Source Repositories</span>
+              <span>Selected Public Repositories</span>
             </h3>
             <span className="text-xs font-mono text-zinc-500">
               Direct GitHub Links
@@ -333,7 +317,7 @@ export const GitHubActivity: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
               <span>
-                <strong className="text-white">Enterprise &amp; Internship Codebases</strong>: Systems engineered at <strong>Forsys Software India Pvt. Ltd.</strong> are proprietary; detailed case studies, metrics, and interactive sandboxes are featured in the Projects section above.
+                <strong className="text-white">Enterprise &amp; Internship Codebases</strong>:                 Systems described from <strong>Forsys Software India Pvt. Ltd.</strong> internship experience are proprietary; source code and evaluation data are not public.
               </span>
             </div>
             <a 

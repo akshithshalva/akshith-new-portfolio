@@ -237,14 +237,9 @@ export const portfolioData: PortfolioData = {
           responsibilities: [
             "Developed 'Forsys GPT', an intelligent enterprise Graph RAG knowledge assistant combining Neo4j graph databases with semantic vector search for multi-hop question answering.",
             "Constructed automated entity and relationship extraction pipelines transforming enterprise documentation into interconnected knowledge graphs using Cypher.",
-            "Implemented hybrid graph-traversal and semantic vector retrieval, achieving ~30% higher answer relevance on complex multi-entity queries compared to standard vector-only search.",
-            "Optimized Cypher graph traversal paths and implemented context caching, reducing end-to-end retrieval latency by ~25% during multi-hop lookups.",
+            "Implemented hybrid graph-traversal and semantic vector retrieval for multi-entity queries.",
+            "Optimized Cypher graph traversal paths and implemented context caching for multi-hop lookups.",
             "Formulated fact-grounded answer payloads with explicit citations to graph entity nodes to ensure high verification reliability."
-          ],
-          impactHighlights: [
-            { label: "Multi-Hop Answer Accuracy", value: "~30% higher", explanation: "Compared to vector-only search on interconnected entity queries" },
-            { label: "Retrieval Latency", value: "~25% faster", explanation: "Achieved via Cypher index optimization & traversal path pruning" },
-            { label: "Graph Engine", value: "Neo4j + Cypher", explanation: "Structured entity-relationship modeling for enterprise data" }
           ]
         },
         {
@@ -258,12 +253,7 @@ export const portfolioData: PortfolioData = {
             "Designed document ingestion pipelines utilizing sliding-window chunking (with 15% overlap) and FAISS dense vector indexing for fast cosine similarity search.",
             "Developed asynchronous FastAPI endpoints for document upload, index generation, and query processing.",
             "Added paragraph-level source citations and exact section headers to minimize ungrounded drift and ensure traceability.",
-            "Improved document retrieval precision by ~35% through dense semantic embeddings compared to traditional keyword matching."
-          ],
-          impactHighlights: [
-            { label: "Retrieval Relevance", value: "~50% increase", explanation: "In relevant context retrieval over legacy keyword search" },
-            { label: "Query Precision", value: "~35% gain", explanation: "Evaluated across sample operational queries on internal docs" },
-            { label: "Vector Store", value: "FAISS Index", explanation: "Dense vector similarity search with chunk metadata" }
+            "Added dense semantic embeddings for document retrieval alongside keyword search."
           ]
         },
         {
@@ -275,14 +265,9 @@ export const portfolioData: PortfolioData = {
           responsibilities: [
             "Built an AI Explainability microservice that parses complex, nested Configure-Price-Quote (CPQ) migration rules and converts them into structured, human-readable explanations for engineers.",
             "Engineered asynchronous FastAPI endpoints with strict Pydantic schema validation to handle batch rule translation payloads efficiently.",
-            "Constructed structured Gemini LLM prompt pipelines utilizing domain-specific few-shot prompting with structured output schemas, achieving ~40% improvement in rule interpretation accuracy compared to baseline prompt templates on an internal validation set.",
+            "Constructed structured Gemini LLM prompt pipelines utilizing domain-specific few-shot prompting with structured output schemas.",
             "Containerized the microservice using Docker to ensure reproducible and isolated runtime environments across development and testing.",
-            "Reduced manual rule verification effort by approximately 30% for migration engineers auditing legacy pricing dependencies."
-          ],
-          impactHighlights: [
-            { label: "Rule Interpretation Accuracy", value: "~40% boost", explanation: "Measured against baseline prompt pipeline on internal validation set" },
-            { label: "Verification Effort", value: "~30% reduction", explanation: "Observed across legacy CPQ migration audit workflows" },
-            { label: "Service Layer", value: "Async FastAPI", explanation: "Non-blocking batch endpoints with Pydantic schemas" }
+            "Supported migration engineers with structured explanations of legacy pricing dependencies."
           ]
         }
       ],
@@ -292,11 +277,7 @@ export const portfolioData: PortfolioData = {
         "Collaborated with senior engineers on clean API contracts, OpenAPI specifications, and integration test coverage."
       ],
       technologies: ["Python", "FastAPI", "Neo4j", "Cypher", "FAISS", "LangChain", "Gemini LLM", "Docker", "MySQL", "React.js"],
-      impactHighlights: [
-        { label: "Deliverables", value: "3 Enterprise Projects", explanation: "Forsys GPT, Process Chatbot, & CPQ Explainability" },
-        { label: "Core Stack", value: "FastAPI + Neo4j", explanation: "Async microservices & Graph RAG knowledge topology" },
-        { label: "Duration", value: "Approximately 5 months", explanation: "Jun 2025 – Nov 2025 (AI & Full-Stack Intern)" }
-      ]
+      impactHighlights: []
     }
   ],
 
@@ -414,22 +395,22 @@ export const portfolioData: PortfolioData = {
       id: "forsys-gpt-graph-rag",
       title: "Forsys GPT — Enterprise Graph RAG Assistant",
       problemStatement: "Standard vector-only RAG systems struggle with multi-hop reasoning, complex relationship mapping, and interconnected corporate knowledge.",
-      shortDescription: "A Graph RAG system combining Neo4j graph database knowledge structures with LLM reasoning for accurate multi-hop answers.",
-      fullDescription: "Forsys GPT is an enterprise knowledge assistant architected around the Graph RAG paradigm. Instead of relying solely on vector similarity search, it models enterprise data as entities and relationships inside Neo4j. When a user submits questions requiring multi-step reasoning, the system executes Cypher graph traversals alongside semantic embeddings to construct relationship-aware context for the LLM.",
+      shortDescription: "An internship project combining Neo4j knowledge graphs, semantic retrieval, and LLM reasoning.",
+      fullDescription: "Forsys GPT was an internship project described as an enterprise knowledge assistant using Neo4j entities and relationships. Cypher graph traversals and semantic retrieval were combined to construct context for an LLM. The company source code and evaluation results are not public.",
       category: "AI / ML & RAG",
       technologies: ["Python", "Graph RAG", "Neo4j", "Cypher", "LangChain", "LLM Integration", "FastAPI"],
       keyFeatures: [
         "Graph-Based Context Assembly: Traverses interconnected entity nodes in Neo4j to retrieve context across multi-hop domains.",
         "Automated Knowledge Graph Construction: Ingestion pipeline that parses documentation into typed entities, edges, and semantic attributes.",
         "Hybrid Search Strategy: Combines Cypher graph query results with semantic vector search for balanced recall and precision.",
-        "Traversal Latency Optimization: Pruned Cypher multi-hop query paths with index lookups to reduce response latency.",
+        "Traversal Optimization: Used Cypher graph queries to retrieve context across related entities.",
         "Auditable Context Attribution: Emits citation graphs illustrating the exact entity relationships used to synthesize answers."
       ],
       structuredStory: {
         problem: "Enterprise documents contained deeply interconnected information (dependencies, org workflows) that standard vector search alone struggled to retrieve across multiple hops.",
         built: "A Graph RAG pipeline integrating Neo4j knowledge graphs, LangChain orchestration, and LLM reasoning.",
         myContribution: "Designed the entity-relationship schema in Neo4j, wrote Cypher traversal algorithms, and implemented hybrid context synthesis combining graph paths with semantic chunks.",
-        result: "Improved multi-hop question answering accuracy by ~30% and reduced query latency by ~25% through Cypher traversal optimization."
+        result: "Implemented graph and semantic retrieval with entity-linked citations; evaluation metrics are not publicly available."
       },
       architectureOverview: "User Query -> Entity & Intent Parser -> Neo4j Cypher Traversal + Vector Search -> Hybrid Context Fusion -> LLM Reasoning -> Structured Answer with Node Citations.",
       architectureNodes: [
@@ -468,17 +449,11 @@ export const portfolioData: PortfolioData = {
       ],
       engineeringChallenges: [
         "Resolving Ambiguous Entity Extraction: Implemented fuzzy matching and schema constraints in Cypher to prevent incorrect graph link assertions.",
-        "Latency in Deep Traversals: Pruned multi-hop searches to 2-3 degrees of separation with pre-indexed entity hashes, cutting response time by ~25%."
+        "Latency in Deep Traversals: Optimized multi-hop search paths and graph lookups."
       ],
       resultsAndMetrics: [
-        "~30% improvement in answer accuracy over standard baseline vector search on complex multi-entity queries.",
-        "~25% reduction in contextual retrieval latency via Cypher graph index optimization.",
+        "No quantitative evaluation results are publicly available for this proprietary internship project.",
         "Successfully structured heterogeneous enterprise data into a queryable knowledge graph."
-      ],
-      impactHighlights: [
-        { label: "Multi-Hop Answer Accuracy", value: "~30% higher", explanation: "Compared to vector-only search on interconnected entity queries" },
-        { label: "Retrieval Latency", value: "~25% faster", explanation: "Achieved via Cypher index optimization & traversal path pruning" },
-        { label: "Graph Engine", value: "Neo4j + Cypher", explanation: "Structured entity-relationship modeling for enterprise data" }
       ],
       projectType: "internship",
       companyName: "Forsys Software India Pvt. Ltd.",
@@ -490,9 +465,9 @@ export const portfolioData: PortfolioData = {
     {
       id: "rag-process-chatbot",
       title: "RAG Process Knowledge Chatbot",
-      problemStatement: "Internal teams spend excessive time manually searching through long PDFs, SOPs, and scattered operational documentation.",
+      problemStatement: "Finding specific information in operational manuals and process documentation can require manual searching.",
       shortDescription: "A semantic retrieval and question-answering assistant for operational manuals, utilizing FAISS vector indexing and FastAPI.",
-      fullDescription: "A Retrieval-Augmented Generation chatbot built for rapid knowledge extraction across operational manuals, policy documents, and process guidelines. Engineered with FastAPI, FAISS dense vector search, and LangChain orchestration, the system indexes documents into semantic chunks and provides accurate answers with exact page and section citations.",
+      fullDescription: "An internship project described as a Retrieval-Augmented Generation chatbot for operational manuals, policy documents, and process guidelines. It used FastAPI, FAISS dense vector search, and LangChain; company source code and evaluation results are not public.",
       category: "AI / ML & RAG",
       technologies: ["Python", "FastAPI", "FAISS", "RAG", "LangChain", "Vector Embeddings", "React.js"],
       keyFeatures: [
@@ -503,10 +478,10 @@ export const portfolioData: PortfolioData = {
         "Clean REST API Gateway: FastAPI endpoints for document upload, index re-building, and query processing."
       ],
       structuredStory: {
-        problem: "Employees had difficulty finding specific procedures across 100+ pages of operational manuals using basic keyword search.",
+        problem: "Employees needed a way to find specific procedures across operational manuals.",
         built: "An end-to-end RAG assistant combining document chunking pipelines, FAISS vector search, and FastAPI REST endpoints.",
         myContribution: "Implemented sliding-window chunking (15% overlap), tuned embedding similarity thresholds in FAISS, and built the FastAPI query pipeline with paragraph citation tracking.",
-        result: "Achieved ~50% increase in relevant context retrieval and ~35% gain in query precision over traditional keyword search."
+        result: "Added semantic retrieval and source citations; evaluation metrics are not publicly available."
       },
       architectureOverview: "Document Ingestion Pipeline -> Chunking & Embeddings -> FAISS Vector Store -> FastAPI Semantic Search Handler -> LLM Augmentation -> Client UI.",
       architectureNodes: [
@@ -548,14 +523,7 @@ export const portfolioData: PortfolioData = {
         "Precision in Technical Queries: Tuned embedding similarity thresholds to eliminate hallucinated answers on niche domain questions."
       ],
       resultsAndMetrics: [
-        "~50% increase in relevant context retrieval compared to legacy keyword search.",
-        "~35% gain in query precision using dense semantic vector matching.",
-        "Supported multi-format document ingestion pipeline with zero data loss."
-      ],
-      impactHighlights: [
-        { label: "Retrieval Relevance", value: "~50% increase", explanation: "In relevant context retrieval over legacy keyword search" },
-        { label: "Query Precision", value: "~35% gain", explanation: "Evaluated across sample operational queries on internal docs" },
-        { label: "Vector Index", value: "FAISS Dense Search", explanation: "Cosine similarity matching across chunk embeddings" }
+        "No quantitative evaluation results are publicly available for this proprietary internship project."
       ],
       projectType: "internship",
       companyName: "Forsys Software India Pvt. Ltd.",
@@ -569,7 +537,7 @@ export const portfolioData: PortfolioData = {
       title: "CPQ AI Explainability Microservice",
       problemStatement: "Legacy Configure-Price-Quote (CPQ) migration workflows contain opaque nested rule logic that is difficult and time-consuming for engineers to decode manually.",
       shortDescription: "A specialized microservice integrating Gemini LLMs to parse and translate complex CPQ rule logic into clear, human-readable insights.",
-      fullDescription: "Developed during the internship at Forsys Software, this enterprise migration microservice translates intricate CPQ pricing rules into human-understandable architectural explanations. Powered by asynchronous FastAPI endpoints and structured Gemini LLM prompt pipelines, the service significantly cuts down migration auditing time and manual verification effort.",
+      fullDescription: "Developed during the Forsys Software internship, this microservice was designed to translate CPQ pricing rules into structured explanations. It used asynchronous FastAPI endpoints and Gemini LLM prompt pipelines; company source code and evaluation results are not public.",
       category: "Backend & Distributed",
       technologies: ["Python", "FastAPI", "Gemini LLM", "Docker", "Prompt Engineering", "Pydantic", "REST APIs"],
       keyFeatures: [
@@ -577,13 +545,13 @@ export const portfolioData: PortfolioData = {
         "Async FastAPI Architecture: Asynchronous endpoint handling designed for batched rule payloads.",
         "Structured Prompt Engineering: Prompt pipelines utilizing few-shot prompting with structured output schemas for high interpretation precision.",
         "Dockerized Deployment: Fully containerized service packaged for seamless deployment in migration environments.",
-        "Verification Metric Tracking: Automated comparison scoring between original rule triggers and decoded explanations."
+        "Structured rule explanations returned through the service API."
       ],
       structuredStory: {
         problem: "Engineers auditing legacy CPQ migrations spent excessive hours decoding nested Boolean conditions and pricing dependency trees.",
         built: "A containerized FastAPI microservice utilizing Gemini LLM with structured prompt pipelines to automatically decode CPQ logic.",
         myContribution: "Engineered async FastAPI ingestion routes, formulated few-shot prompting with structured output schemas for nested rules, and containerized the service with Docker.",
-        result: "Achieved ~40% improvement in rule interpretation accuracy over baseline templates and reduced manual verification effort by ~30%."
+        result: "Generated structured explanations for CPQ rules; evaluation metrics are not publicly available."
       },
       architectureOverview: "Enterprise CPQ Payload -> FastAPI Ingestion -> Rule Parser -> Gemini LLM Semantic Translation -> Structured Insight Delivery.",
       architectureNodes: [
@@ -601,7 +569,7 @@ export const portfolioData: PortfolioData = {
           subtitle: "Semantic Reasoning",
           technology: "Gemini LLM",
           purpose: "Deconstructs condition-action pairs into plain, unambiguous functional summaries.",
-          details: "Trained on enterprise CPQ domain terminology to eliminate semantic ambiguity."
+          details: "Uses domain-specific prompts to explain CPQ rules."
         },
         {
           id: "node-output",
@@ -617,14 +585,8 @@ export const portfolioData: PortfolioData = {
         "Batch Processing Latency: Implemented asynchronous worker pools to process batches of rules simultaneously without blocking."
       ],
       resultsAndMetrics: [
-        "~40% improvement in rule interpretation accuracy measured on enterprise validation test set.",
-        "~30% reduction in manual verification effort required by migration engineers.",
+        "No quantitative evaluation results are publicly available for this proprietary internship project.",
         "Containerized with Docker for clean, isolated deployment across environments."
-      ],
-      impactHighlights: [
-        { label: "Rule Interpretation Accuracy", value: "~40% boost", explanation: "Measured against baseline prompt pipeline on internal validation set" },
-        { label: "Verification Effort", value: "~30% reduction", explanation: "Observed across legacy CPQ migration audit workflows" },
-        { label: "Service Layer", value: "Async FastAPI", explanation: "Non-blocking batch endpoints with Pydantic schemas" }
       ],
       projectType: "internship",
       companyName: "Forsys Software India Pvt. Ltd.",

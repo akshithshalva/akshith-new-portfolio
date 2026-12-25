@@ -4,20 +4,14 @@ import {
   ArrowUpRight, 
   Sparkles, 
   Github, 
-  ExternalLink,
-  Layers,
-  Cpu,
-  CheckCircle2,
-  GitBranch
 } from 'lucide-react';
 
 interface ProjectCardProps {
   project: ProjectItem;
   onSelect: (project: ProjectItem) => void;
-  onOpenLiveDemo?: (project: ProjectItem) => void;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onOpenLiveDemo }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
   return (
     <div
       id={`project-card-${project.id}`}
@@ -119,7 +113,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onO
 
           <div className="pt-2 border-t border-white/[0.04]">
             <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider block mb-0.5">
-              Result &amp; Metric
+              Outcome
             </span>
             <p className="text-emerald-300 text-[12px] leading-relaxed font-mono">
               {project.structuredStory.result}
@@ -169,22 +163,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onO
 
         <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 text-xs font-mono">
           <div className="flex items-center gap-2 sm:gap-3">
-            {onOpenLiveDemo && (
-              <button
-                type="button"
-                id={`btn-live-demo-${project.id}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenLiveDemo(project);
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 hover:text-cyan-200 font-semibold text-[11px] transition-all cursor-pointer shadow-sm shadow-cyan-950/50"
-                title="Launch Live Interactive Sandbox"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span>⚡ Live Demo</span>
-              </button>
-            )}
-
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
@@ -192,7 +170,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, onO
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                 onClick={(e) => e.stopPropagation()}
-                title="View Open-Source Repository"
+                title="View public repository"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>GitHub ↗</span>

@@ -3,16 +3,12 @@ import { portfolioData } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
-import { ProjectLiveDemoModal } from './ProjectLiveDemoModal';
-import { Briefcase, FolderGit2, Sparkles } from 'lucide-react';
+import { Briefcase, FolderGit2 } from 'lucide-react';
 
 export const Projects: React.FC = () => {
   const { projects } = portfolioData;
 
   const [selectedProject, setSelectedProject] =
-    useState<ProjectItem | null>(null);
-
-  const [liveDemoProject, setLiveDemoProject] =
     useState<ProjectItem | null>(null);
 
   const [activeFilter, setActiveFilter] =
@@ -59,7 +55,7 @@ export const Projects: React.FC = () => {
             </h2>
 
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl">
-              Enterprise Graph RAG and microservice deliverables alongside independent full-stack systems and predictive machine learning models.
+              Internship experience in Graph RAG and AI services alongside independent AI and full-stack projects.
             </p>
           </div>
 
@@ -101,11 +97,11 @@ export const Projects: React.FC = () => {
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
                       <span>Company / Internship Projects</span>
                       <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-300">
-                        Forsys Software · 3 Enterprise Projects
+                        Forsys Software · 3 Project Summaries
                       </span>
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Enterprise Graph RAG, vector retrieval systems, and AI explainability microservices engineered during internship.
+                      Internship project descriptions; proprietary source code and evaluation data are not public.
                     </p>
                   </div>
                 </div>
@@ -114,7 +110,7 @@ export const Projects: React.FC = () => {
                   href="#experience"
                   className="text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1 shrink-0 self-start sm:self-auto"
                 >
-                  <span>View Internship Timeline &amp; Metrics →</span>
+                  <span>View Internship Experience →</span>
                 </a>
               </div>
 
@@ -124,7 +120,6 @@ export const Projects: React.FC = () => {
                     key={project.id}
                     project={project}
                     onSelect={(p) => setSelectedProject(p)}
-                    onOpenLiveDemo={(p) => setLiveDemoProject(p)}
                   />
                 ))}
               </div>
@@ -145,7 +140,7 @@ export const Projects: React.FC = () => {
                       </span>
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Independently designed time-series ML forecasting models and transactional booking architectures with live interactive sandboxes.
+                      Independent applications, including a travel-planning platform and an experimental stock analysis dashboard.
                     </p>
                   </div>
                 </div>
@@ -157,7 +152,6 @@ export const Projects: React.FC = () => {
                     key={project.id}
                     project={project}
                     onSelect={(p) => setSelectedProject(p)}
-                    onOpenLiveDemo={(p) => setLiveDemoProject(p)}
                   />
                 ))}
               </div>
@@ -172,7 +166,6 @@ export const Projects: React.FC = () => {
                 key={project.id}
                 project={project}
                 onSelect={(p) => setSelectedProject(p)}
-                onOpenLiveDemo={(p) => setLiveDemoProject(p)}
               />
             ))}
           </div>
@@ -189,17 +182,6 @@ export const Projects: React.FC = () => {
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
-          onOpenLiveDemo={(project) => {
-            setSelectedProject(null);
-            setLiveDemoProject(project);
-          }}
-        />
-
-        {/* Live Demo Modal */}
-        <ProjectLiveDemoModal
-          project={liveDemoProject}
-          isOpen={!!liveDemoProject}
-          onClose={() => setLiveDemoProject(null)}
         />
 
       </div>

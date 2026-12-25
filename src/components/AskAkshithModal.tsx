@@ -84,7 +84,7 @@ function generateGroundedResponse(query: string): { text: string; sources: { tit
       text: "Akshith's stated database interests include MySQL, Neo4j, and SQLite. The portfolio also describes Neo4j and FAISS use during internship projects; their company source code is not published here. The public airline demo does not use a database.",
       sources: [
         { title: "Database & Vector Store Skills", link: "#skills" },
-        { title: "Airline Management (MySQL)", link: "#projects" },
+        { title: "Airline Booking Interface Demo", link: "#projects" },
         { title: "Forsys GPT (Neo4j)", link: "#projects" }
       ]
     };
